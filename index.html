@@ -455,6 +455,10 @@ button,a,.hotspot{touch-action:manipulation}
 .teaser-card .go{color:#a93c2d}
 .teaser-card .go::after{content:" →"}
 .decree-wrap{margin-bottom:60px}
+.teaser-card.quiz-card{grid-column:1/-1;background:#315543;border-color:#233d31}
+.teaser-card.quiz-card h3,.teaser-card.quiz-card p{color:#fffaf0!important}
+.teaser-card.quiz-card .tc-eyebrow,.teaser-card.quiz-card .go{color:#f6d58a}
+.teaser-card.quiz-card:hover{border-color:#f6d58a}
 </style>
 </head>
 <body>
@@ -466,6 +470,7 @@ button,a,.hotspot{touch-action:manipulation}
         <a href="./index.html" class="current">The Village</a>
         <a href="./Characters.html">The Resistance</a>
         <a href="./Map.html">The Map</a>
+        <a href="./Quiz.html">The Quiz</a>
       </nav>
     </div>
   </header>
@@ -530,8 +535,8 @@ button,a,.hotspot{touch-action:manipulation}
         <p class="section-eyebrow">THE PREMISE</p>
         <h2>One package, and... one very stubborn town.</h2>
         <p>Somewhere at the edge of the king's maps is a town that still bakes its own bread, rings its own bells, and quietly refuses to call anyone's decree a gift. You've been sent to deliver a single royal package before sundown. Simple, until the town decides you're not leaving until you've heard their side of the story.</p>
-      </div>   
-    </div>
+      </div>
+</div>
   </section>
 
   <!-- TEASERS -->
@@ -549,6 +554,12 @@ button,a,.hotspot{touch-action:manipulation}
           <h3>The Town</h3>
           <p>From the toy shop to Murryah’s Coffee and the village bakery. Click around to discover the places where the story lives.</p>
           <span class="go">Walk the map</span>
+        </a>
+        <a class="teaser-card quiz-card" href="./Quiz.html">
+          <p class="tc-eyebrow">SIX QUESTIONS, FIVE RESIDENTS</p>
+          <h3>The Quiz</h3>
+          <p>Which villager would you be if the king came knocking? Answer honestly. The royal patrol is not listening (probably).</p>
+          <span class="go">Take the quiz</span>
         </a>
       </div>
     </div>
