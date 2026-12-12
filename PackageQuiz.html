@@ -307,9 +307,9 @@ button,a,.hotspot{touch-action:manipulation}
 
   <div class="page-head">
     <div class="wrap">
-      <p class="section-eyebrow">TWO QUIZZES, ONE VILLAGE</p>
+      <p class="section-eyebrow">THIRTEEN QUESTIONS, SIX VILLAGERS</p>
       <h1>The Quiz</h1>
-      <p>Pick a quiz and answer without overthinking. The royal patrol is not watching. Probably.</p>
+      <p>Which villager are you? Answer without overthinking. The royal patrol is not watching. Probably.</p>
     </div>
   </div>
 
@@ -325,10 +325,9 @@ button,a,.hotspot{touch-action:manipulation}
 (function(){
 
   // ------------------------------------------------------------
-  // QUIZ 1: "Which Christmas villager are you?"
-  // Each answer: [text, characterName]
+  // Results
   // ------------------------------------------------------------
-  const CHRISTMAS_CHARACTERS = {
+  const CHARACTERS = {
     Becky: {
       emoji: '🎀🎄𐂂', name: 'Becky',
       desc: "Generous, warm and always thinking of others first. People trust you to show up exactly when they need you, and you somehow remember everyone's wishlist."
@@ -355,7 +354,50 @@ button,a,.hotspot{touch-action:manipulation}
     }
   };
 
-  const CHRISTMAS_QUESTIONS = [
+  // ------------------------------------------------------------
+  // Questions. Each answer: [text, characterName]
+  // ------------------------------------------------------------
+  const QUESTIONS = [
+
+    // --- original questions ---
+    { q: "A royal patrol knocks on your door. You…", a: [
+      ["Apologise for the inconvenience, even though it isn't yours.", "Becky"],
+      ["Invite them in, hand them a gift, and ask a few sharp questions.", "Murryah"],
+      ["Are already out the back window and halfway down the alley.", "Elf"],
+      ["Offer to stamp their paperwork. Order is a gift, after all.", "Joel"]
+    ]},
+    { q: "Your ideal winter evening?", a: [
+      ["Home before supper. Is that really so much to ask?", "Elf"],
+      ["A packed room, loud laughter, and a gift for every guest.", "Becky"],
+      ["By the fire, in silence, with a mug far too small for my hands.", "Shaylah"],
+      ["Up on the rooftops, mapping shortcuts nobody knows about.", "Barbara"]
+    ]},
+    { q: "Your friends would describe you as…", a: [
+      ["Too polite for my own good.", "Becky"],
+      ["Scary, but fair.", "Murryah"],
+      ["A gentle giant.", "Shaylah"],
+      ["Impossible to argue with. Cheerfully so.", "Barbara"]
+    ]},
+    { q: "Someone asks you to carry something very heavy.", a: [
+      ["\"Of course!\" (Immediately regretting it.)", "Joel"],
+      ["\"Only if you ask nicely.\"", "Murryah"],
+      ["\"Sure. It's what I'm for.\"", "Becky"],
+      ["\"Sure, but I know a way shorter route.\"", "Elf"]
+    ]},
+    { q: "What scares you most?", a: [
+      ["Missing the deadline.", "Joel"],
+      ["Being ordered around ever again.", "Elf"],
+      ["Being pinned down in one place.", "Barbara"],
+      ["Someone, somewhere, not being cheerful.", "Becky"]
+    ]},
+    { q: "What does Christmas mean to you?", a: [
+      ["A parcel delivered and a safe trip home.", "Joel"],
+      ["Handmade gifts, shared with people who stood by you.", "Becky"],
+      ["A quiet night where nobody asks me to guard anything.", "Shaylah"],
+      ["A night when nobody checks the alleys.", "Elf"]
+    ]},
+
+    // --- new questions ---
     { q: "What's your perfect Christmas Eve?", a: [
       ["Delivering gifts to everyone I love", "Becky"],
       ["Wrapping the last presents at the workshop", "Joel"],
@@ -401,136 +443,22 @@ button,a,.hotspot{touch-action:manipulation}
   ];
 
   // ------------------------------------------------------------
-  // QUIZ 2: "Where would you stand when the king knocks?"
-  // ------------------------------------------------------------
-  const SPRITES = {
-    pip: "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n            <circle cx=\"50\" cy=\"38\" r=\"20\" fill=\"#e3b98a\"/>\n            <path d=\"M28 30 Q50 6 72 30 L68 20 Q50 2 32 20 Z\" fill=\"#2d4a3a\"/>\n            <path d=\"M50 10 L50 2\" stroke=\"#f0b429\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n            <rect x=\"26\" y=\"58\" width=\"48\" height=\"38\" rx=\"6\" fill=\"#c84630\"/>\n            <circle cx=\"40\" cy=\"36\" r=\"3\" fill=\"#241a12\"/>\n            <circle cx=\"60\" cy=\"36\" r=\"3\" fill=\"#241a12\"/>\n          </svg>",
-    greta: "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n            <circle cx=\"50\" cy=\"38\" r=\"20\" fill=\"#d8a878\"/>\n            <path d=\"M30 28 Q50 14 70 28 L70 36 Q50 24 30 36 Z\" fill=\"#8a6a4a\"/>\n            <rect x=\"24\" y=\"58\" width=\"52\" height=\"38\" rx=\"6\" fill=\"#2d4a3a\"/>\n            <rect x=\"34\" y=\"62\" width=\"32\" height=\"8\" fill=\"#f0b429\"/>\n            <circle cx=\"40\" cy=\"36\" r=\"3\" fill=\"#241a12\"/>\n            <circle cx=\"60\" cy=\"36\" r=\"3\" fill=\"#241a12\"/>\n          </svg>",
-    oskar: "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n            <circle cx=\"50\" cy=\"40\" r=\"24\" fill=\"#c9d6d4\"/>\n            <rect x=\"18\" y=\"62\" width=\"64\" height=\"34\" rx=\"6\" fill=\"#4a5a56\"/>\n            <circle cx=\"42\" cy=\"38\" r=\"3\" fill=\"#241a12\"/>\n            <circle cx=\"62\" cy=\"38\" r=\"3\" fill=\"#241a12\"/>\n            <path d=\"M34 52 Q50 60 66 52\" stroke=\"#241a12\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>\n          </svg>",
-    wick: "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n            <circle cx=\"50\" cy=\"38\" r=\"19\" fill=\"#e3b98a\"/>\n            <path d=\"M30 30 Q50 10 70 30 L66 24 Q50 8 34 24 Z\" fill=\"#c84630\"/>\n            <rect x=\"27\" y=\"56\" width=\"46\" height=\"40\" rx=\"6\" fill=\"#f0b429\"/>\n            <circle cx=\"41\" cy=\"36\" r=\"3\" fill=\"#241a12\"/>\n            <circle cx=\"59\" cy=\"36\" r=\"3\" fill=\"#241a12\"/>\n            <path d=\"M40 46 Q50 42 60 46\" stroke=\"#241a12\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n          </svg>",
-    kristoff: "<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n            <circle cx=\"50\" cy=\"40\" r=\"21\" fill=\"#f3d9b1\"/>\n            <path d=\"M28 28 L36 12 L44 24 L50 10 L56 24 L64 12 L72 28 Z\" fill=\"#f0b429\" stroke=\"#8f2e1e\" stroke-width=\"1.5\"/>\n            <rect x=\"24\" y=\"62\" width=\"52\" height=\"34\" rx=\"6\" fill=\"#c84630\"/>\n            <rect x=\"24\" y=\"62\" width=\"52\" height=\"10\" fill=\"#f3e9d2\"/>\n            <circle cx=\"42\" cy=\"40\" r=\"3\" fill=\"#241a12\"/>\n            <circle cx=\"60\" cy=\"40\" r=\"3\" fill=\"#241a12\"/>\n            <path d=\"M38 52 Q50 48 62 52\" stroke=\"#241a12\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>\n          </svg>",
-  };
-
-  const RESISTANCE_CHARACTERS = {
-    pip: {
-      name: "Pip Hollowtide", role: "The Courier",
-      desc: "Stubborn, too polite and quietly brave. You never wanted to be the hero. You just wanted to get the job done and get home, and somehow you keep doing the right thing anyway.",
-      traits: ["stubborn", "too polite", "quietly brave"],
-      sprite: SPRITES.pip,
-      card: "./Characters.html#pip"
-    },
-    greta: {
-      name: "Greta Windervale", role: "The Keeper",
-      desc: "Sharp-tongued and secretly in charge. You feed people first and interrogate them second, and the whole town quietly runs on your say-so.",
-      traits: ["sharp-tongued", "secretly in charge", "master toymaker"],
-      sprite: SPRITES.greta,
-      card: "./Characters.html#greta"
-    },
-    oskar: {
-      name: "Oskar Brambleknuck", role: "The Deserter",
-      desc: "A gentle giant who walked away from the crown. You are strong, kind, and terrible at accepting compliments.",
-      traits: ["gentle giant", "ex-guard", "bad at compliments"],
-      sprite: SPRITES.oskar,
-      card: "./Characters.html#oskar"
-    },
-    wick: {
-      name: "Wick Fennimore", role: "The Mapmaker",
-      desc: "Mischievous and impossible to pin down. You know every alley, drainpipe and unlisted door, and three royal patrols are still lost because of you.",
-      traits: ["mischievous", "knows everyone", "impossible to pin down"],
-      sprite: SPRITES.wick,
-      card: "./Characters.html#wick"
-    },
-    kristoff: {
-      name: "King Kristoff", role: "The Crown",
-      desc: "Oh no. Unshakeable, terrifyingly polite, and convinced you mean well. Nobody has found a kind way to tell you. Maybe pick different answers next time?",
-      traits: ["unshakeable", "terrifyingly polite", "means well, somehow"],
-      sprite: SPRITES.kristoff,
-      card: "./Characters.html#kristoff"
-    },
-  };
-
-  const RESISTANCE_QUESTIONS = [
-    { q: "A royal patrol knocks on your door. You…", a: [
-      ["Apologise for the inconvenience, even though it isn't yours.", "pip"],
-      ["Invite them in, hand them a gift, and ask a few sharp questions.", "greta"],
-      ["Are already out the back window and halfway down the alley.", "wick"],
-      ["Offer to stamp their paperwork. Order is a gift, after all.", "kristoff"]
-    ]},
-    { q: "Your ideal winter evening?", a: [
-      ["Home before supper. Is that really so much to ask?", "pip"],
-      ["A packed room, loud laughter, and a gift for every guest.", "greta"],
-      ["By the fire, in silence, with a mug far too small for my hands.", "oskar"],
-      ["Up on the rooftops, mapping shortcuts nobody knows about.", "wick"]
-    ]},
-    { q: "Your friends would describe you as…", a: [
-      ["Too polite for my own good.", "pip"],
-      ["Scary, but fair.", "greta"],
-      ["A gentle giant.", "oskar"],
-      ["Impossible to argue with. Cheerfully so.", "kristoff"]
-    ]},
-    { q: "Someone asks you to carry something very heavy.", a: [
-      ["\"Of course!\" (Immediately regretting it.)", "pip"],
-      ["\"Only if you ask nicely.\"", "greta"],
-      ["\"Sure. It's what I'm for.\"", "oskar"],
-      ["\"Sure, but I know a way shorter route.\"", "wick"]
-    ]},
-    { q: "What scares you most?", a: [
-      ["Missing the deadline.", "pip"],
-      ["Being ordered around ever again.", "oskar"],
-      ["Being pinned down in one place.", "wick"],
-      ["Someone, somewhere, not being cheerful.", "kristoff"]
-    ]},
-    { q: "What does Christmas mean to you?", a: [
-      ["A parcel delivered and a safe trip home.", "pip"],
-      ["Handmade gifts, shared with people who stood by you.", "greta"],
-      ["A quiet night where nobody asks me to guard anything.", "oskar"],
-      ["A night when nobody checks the alleys.", "wick"]
-    ]},
-  ];
-
-  // ------------------------------------------------------------
   // Quiz engine (you shouldn't need to touch anything below)
   // ------------------------------------------------------------
-  const QUIZZES = [
-    {
-      id: 'christmas', title: 'Which Christmas villager are you?',
-      blurb: 'Seven cozy questions. Find out who in the village you are at Christmas.',
-      questions: CHRISTMAS_QUESTIONS, characters: CHRISTMAS_CHARACTERS
-    },
-    {
-      id: 'resistance', title: 'Where would you stand when the king knocks?',
-      blurb: 'Six questions. Find out which member of the Resistance you would be.',
-      questions: RESISTANCE_QUESTIONS, characters: RESISTANCE_CHARACTERS
-    }
-  ];
-
   const KEYS = ['A', 'B', 'C', 'D'];
   const box = document.getElementById('quiz');
-  let quiz, i, score;
+  let i, score;
 
-  function menu(){
-    box.innerHTML = '<p class="q-count">CHOOSE A QUIZ</p><div class="q-menu"></div>';
-    QUIZZES.forEach(z=>{
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'q-pick';
-      b.innerHTML = '<strong></strong><span></span>';
-      b.querySelector('strong').textContent = z.title;
-      b.querySelector('span').textContent = z.blurb;
-      b.addEventListener('click', ()=> start(z));
-      box.querySelector('.q-menu').appendChild(b);
-    });
-  }
-
-  function start(z){
-    quiz = z; i = 0; score = {};
-    Object.keys(z.characters).forEach(k=> score[k] = 0);
+  function start(){
+    i = 0; score = {};
+    Object.keys(CHARACTERS).forEach(k=> score[k] = 0);
     ask();
   }
 
   function ask(){
-    const q = quiz.questions[i];
-    box.innerHTML = '<div class="q-progress"><i style="width:' + (i / quiz.questions.length * 100) + '%"></i></div>'
-      + '<p class="q-count">QUESTION ' + (i + 1) + ' OF ' + quiz.questions.length + '</p>'
+    const q = QUESTIONS[i];
+    box.innerHTML = '<div class="q-progress"><i style="width:' + (i / QUESTIONS.length * 100) + '%"></i></div>'
+      + '<p class="q-count">QUESTION ' + (i + 1) + ' OF ' + QUESTIONS.length + '</p>'
       + '<h2 class="q-text"></h2><div class="q-options"></div>';
     box.querySelector('.q-text').textContent = q.q;
     const wrap = box.querySelector('.q-options');
@@ -542,41 +470,29 @@ button,a,.hotspot{touch-action:manipulation}
       b.querySelector('.q-label').textContent = text;
       b.addEventListener('click', ()=>{
         score[who]++; i++;
-        i < quiz.questions.length ? ask() : done();
+        i < QUESTIONS.length ? ask() : done();
       });
       wrap.appendChild(b);
     });
   }
 
   function done(){
-    const ids = Object.keys(quiz.characters);
+    const ids = Object.keys(CHARACTERS);
     let best = ids[0];
     ids.forEach(k=>{ if(score[k] > score[best]) best = k; });
-    const r = quiz.characters[best];
-    const avatar = r.sprite ? r.sprite : '<span class="r-emoji"></span>';
-    box.innerHTML = '<div class="q-result"><div class="r-sprite' + (r.sprite ? '' : ' emoji') + '">' + avatar + '</div>'
-      + '<p class="r-kicker">YOU ARE…</p><h2></h2><span class="r-role"></span>'
-      + '<p class="r-bio"></p><div class="r-traits"></div>'
-      + '<div class="r-actions"><a class="btn btn-primary r-card" href="#">See their card</a>'
-      + '<button class="btn btn-ghost" type="button" id="again">Take it again</button>'
-      + '<button class="btn btn-ghost" type="button" id="back">Other quiz</button></div></div>';
+    const r = CHARACTERS[best];
+    box.innerHTML = '<div class="q-result"><div class="r-sprite emoji"><span class="r-emoji"></span></div>'
+      + '<p class="r-kicker">YOU ARE…</p><h2></h2>'
+      + '<p class="r-bio"></p>'
+      + '<div class="r-actions"><button class="btn btn-primary" type="button" id="again">Take it again</button></div></div>';
+    box.querySelector('.r-emoji').textContent = r.emoji;
     box.querySelector('h2').textContent = r.name;
     box.querySelector('.r-bio').textContent = r.desc;
-    if(r.emoji) box.querySelector('.r-emoji').textContent = r.emoji;
-    const role = box.querySelector('.r-role');
-    if(r.role) role.textContent = r.role.toUpperCase(); else role.remove();
-    (r.traits || []).forEach(t=>{
-      const s = document.createElement('span'); s.textContent = t;
-      box.querySelector('.r-traits').appendChild(s);
-    });
-    const card = box.querySelector('.r-card');
-    if(r.card) card.href = r.card; else card.remove();
-    document.getElementById('again').addEventListener('click', ()=> start(quiz));
-    document.getElementById('back').addEventListener('click', menu);
+    document.getElementById('again').addEventListener('click', start);
     box.scrollIntoView({behavior:'smooth', block:'center'});
   }
 
-  menu();
+  start();
 })();
 </script>
 
