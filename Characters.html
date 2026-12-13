@@ -43,7 +43,8 @@
   }
   a{ color:inherit; }
   .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
- 
+
+  /* ---- shared nav (same as index) ---- */
   header.site-nav{
     position:sticky; top:0; z-index:40;
     background:linear-gradient(180deg, var(--bark) 0%, rgba(59,42,31,.96) 100%);
@@ -83,7 +84,7 @@
   .section-eyebrow{
     font-family:var(--stamp);
     font-size:13px;
-    color: var(--ink);
+    color:var(--candle);
     margin:0 0 10px;
   }
   .page-head h1{
@@ -95,11 +96,12 @@
   .page-head p{
     max-width:60ch;
     margin:0 auto;
-    color:var(--ink);
+    color:var(--parchment-2);
     font-size:16px;
     line-height:1.7;
   }
- 
+
+  /* ---- corkboard ---- */
   .corkboard{
     margin:40px 0 70px;
     padding:48px 24px 60px;
@@ -228,7 +230,8 @@
     color:rgba(237,224,200,.5);
   }
 
- 
+
+/* Redesigned visual language: same woodland palette, brighter editorial layout */
 :root{--bark:#463226;--bark-deep:#2b211b;--spruce:#315543;--spruce-deep:#233d31;--embers:#bd4935;--embers-deep:#8f3428;--parchment:#f8f1e5;--parchment-2:#e9dbc5;--candle:#e8ae42;--frost:#dcece8;--ink:#2b211b;--ink-soft:#665344}
 body{background:#f8f1e5;color:#33271f}
 header.site-nav{background:#fff9ef;border-bottom:1px solid #dfd1bc;box-shadow:0 3px 18px #46322615}
@@ -245,6 +248,29 @@ button,a,.hotspot{touch-action:manipulation}
 .modal-overlay{z-index:1000!important}
 @media(max-width:650px){.map-stage{padding:12px 5px!important}.map-frame{border-width:4px!important;border-radius:12px!important}}
 
+
+/* ===== Readability fixes: dark text on the light cream background ===== */
+.section-eyebrow{color:#a93c2d!important}
+.page-head p{color:#4c382d!important}
+
+/* ===== Character portraits: PNG files sit inside a wooden picture frame ===== */
+.sprite-slot{
+  position:relative; padding:0; overflow:hidden;
+  background:radial-gradient(circle at 50% 40%, #3b2a1f 0%, #241a12 100%);
+  border:10px solid #8a6a4a;
+  border-radius:3px;
+  box-shadow:inset 0 0 0 3px #5a4330, inset 0 8px 22px rgba(0,0,0,.65), 0 3px 8px rgba(0,0,0,.35);
+}
+.sprite-slot img{
+  width:100%; height:100%;
+  object-fit:contain;      /* whole character always visible, never cropped or overlapping the frame */
+  padding:8%;
+  /* image-rendering:pixelated;  <- un-comment if your PNGs are pixel art */
+}
+.sprite-slot.missing::after{
+  content:"sprite tbd"; font-family:var(--stamp); font-size:12px; color:rgba(237,224,200,.5);
+}
+.card.royal .sprite-slot{ border-color:#c9a13b; box-shadow:inset 0 0 0 3px #8f6b17, inset 0 8px 22px rgba(0,0,0,.65), 0 3px 8px rgba(0,0,0,.35); }
 </style>
 </head>
 <body>
@@ -271,20 +297,11 @@ button,a,.hotspot{touch-action:manipulation}
 
   <div class="corkboard">
     <div class="roster">
- 
-      <div class="card" id="pip">
+      <div class="card" id="murryah">
         <span class="pin"></span>
         <div class="sprite-slot">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="38" r="20" fill="#e3b98a"/>
-            <path d="M28 30 Q50 6 72 30 L68 20 Q50 2 32 20 Z" fill="#2d4a3a"/>
-            <path d="M50 10 L50 2" stroke="#f0b429" stroke-width="3" stroke-linecap="round"/>
-            <rect x="26" y="58" width="48" height="38" rx="6" fill="#c84630"/>
-            <circle cx="40" cy="36" r="3" fill="#241a12"/>
-            <circle cx="60" cy="36" r="3" fill="#241a12"/>
-          </svg>
+          <img src="murryah.png" alt="Murryah" onerror="this.parentNode.classList.add('missing');this.remove()">
         </div>
-        <span class="sprite-note">sprite tbd</span>
         <span class="role-tag">THE MAYOR</span>
         <h2>Murryah</h2>
         <p class="by-name">Own Murryah's coffee</p>
@@ -295,20 +312,12 @@ button,a,.hotspot{touch-action:manipulation}
           <span class="trait">leader</span>
         </div>
       </div>
- 
-      <div class="card" id="greta">
+
+      <div class="card" id="becky">
         <span class="pin"></span>
         <div class="sprite-slot">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="38" r="20" fill="#d8a878"/>
-            <path d="M30 28 Q50 14 70 28 L70 36 Q50 24 30 36 Z" fill="#8a6a4a"/>
-            <rect x="24" y="58" width="52" height="38" rx="6" fill="#2d4a3a"/>
-            <rect x="34" y="62" width="32" height="8" fill="#f0b429"/>
-            <circle cx="40" cy="36" r="3" fill="#241a12"/>
-            <circle cx="60" cy="36" r="3" fill="#241a12"/>
-          </svg>
+          <img src="becky.png" alt="Becky" onerror="this.parentNode.classList.add('missing');this.remove()">
         </div>
-        <span class="sprite-note">sprite tbd</span>
         <span class="role-tag">THE WAITRESS</span>
         <h2>Becky</h2>
         <p class="by-name">Own Murryah's coffee</p>
@@ -319,19 +328,12 @@ button,a,.hotspot{touch-action:manipulation}
           <span class="trait">loves hot chocolate</span>
         </div>
       </div>
- 
-      <div class="card" id="oskar">
+
+      <div class="card" id="joel">
         <span class="pin"></span>
         <div class="sprite-slot">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="40" r="24" fill="#c9d6d4"/>
-            <rect x="18" y="62" width="64" height="34" rx="6" fill="#4a5a56"/>
-            <circle cx="42" cy="38" r="3" fill="#241a12"/>
-            <circle cx="62" cy="38" r="3" fill="#241a12"/>
-            <path d="M34 52 Q50 60 66 52" stroke="#241a12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          </svg>
+          <img src="joel.png" alt="Joel" onerror="this.parentNode.classList.add('missing');this.remove()">
         </div>
-        <span class="sprite-note">sprite tbd</span>
         <span class="role-tag">THE TOYMAKER</span>
         <h2>Joel</h2>
         <p class="by-name">was and still is a toymaker</p>
@@ -342,20 +344,12 @@ button,a,.hotspot{touch-action:manipulation}
           <span class="trait">ambitious</span>
         </div>
       </div>
- 
+
       <div class="card" id="wick">
         <span class="pin"></span>
         <div class="sprite-slot">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="38" r="19" fill="#e3b98a"/>
-            <path d="M30 30 Q50 10 70 30 L66 24 Q50 8 34 24 Z" fill="#c84630"/>
-            <rect x="27" y="56" width="46" height="40" rx="6" fill="#f0b429"/>
-            <circle cx="41" cy="36" r="3" fill="#241a12"/>
-            <circle cx="59" cy="36" r="3" fill="#241a12"/>
-            <path d="M40 46 Q50 42 60 46" stroke="#241a12" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>
+          <img src="wick.png" alt="Wick" onerror="this.parentNode.classList.add('missing');this.remove()">
         </div>
-        <span class="sprite-note">sprite tbd</span>
         <span class="role-tag">THE HATER</span>
         <h2>Wick aka #2091</h2>
         <p class="by-name">former santa's elf</p>
@@ -366,21 +360,12 @@ button,a,.hotspot{touch-action:manipulation}
           <span class="trait">pess- realistic</span>
         </div>
       </div>
- 
-      <div class="card royal" id="kristoff">
+
+      <div class="card royal" id="barbara">
         <span class="pin"></span>
         <div class="sprite-slot">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="40" r="21" fill="#f3d9b1"/>
-            <path d="M28 28 L36 12 L44 24 L50 10 L56 24 L64 12 L72 28 Z" fill="#f0b429" stroke="#8f2e1e" stroke-width="1.5"/>
-            <rect x="24" y="62" width="52" height="34" rx="6" fill="#c84630"/>
-            <rect x="24" y="62" width="52" height="10" fill="#f3e9d2"/>
-            <circle cx="42" cy="40" r="3" fill="#241a12"/>
-            <circle cx="60" cy="40" r="3" fill="#241a12"/>
-            <path d="M38 52 Q50 48 62 52" stroke="#241a12" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>
+          <img src="barbara.png" alt="Barbara" onerror="this.parentNode.classList.add('missing');this.remove()">
         </div>
-        <span class="sprite-note">sprite tbd</span>
         <span class="role-tag">THE BAKER</span>
         <h2>Barbara</h2>
         <p class="by-name">was and still is a baker</p>
