@@ -85,8 +85,7 @@
     max-width:60ch; margin:0 auto; color:var(--parchment-2);
     font-size:16px; line-height:1.7;
   }
-
-  /* ---- map stage ---- */
+ 
   .map-stage{
     margin:36px 0 20px;
     padding:0 16px 60px;
@@ -124,8 +123,7 @@
     color:rgba(237,224,200,.55);
     margin-top:16px;
   }
-
-  /* ---- modal ---- */
+ 
   .modal-overlay{
     position:fixed; inset:0;
     background:rgba(16,10,6,.72);
@@ -245,8 +243,7 @@
     color:rgba(237,224,200,.5);
   }
 
-
-/* Redesigned visual language: same woodland palette, brighter editorial layout */
+ 
 :root{--bark:#463226;--bark-deep:#2b211b;--spruce:#315543;--spruce-deep:#233d31;--embers:#bd4935;--embers-deep:#8f3428;--parchment:#f8f1e5;--parchment-2:#e9dbc5;--candle:#e8ae42;--frost:#dcece8;--ink:#2b211b;--ink-soft:#665344}
 body{background:#f8f1e5;color:#33271f}
 header.site-nav{background:#fff9ef;border-bottom:1px solid #dfd1bc;box-shadow:0 3px 18px #46322615}
@@ -263,8 +260,7 @@ button,a,.hotspot{touch-action:manipulation}
 .modal-overlay{z-index:1000!important}
 @media(max-width:650px){.map-stage{padding:12px 5px!important}.map-frame{border-width:4px!important;border-radius:12px!important}}
 
-
-/* ===== Readability fixes: dark text on the light cream background ===== */
+ 
 .section-eyebrow{color:#a93c2d!important}
 .page-head p{color:#4c382d!important}
 .location-card .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -280,13 +276,14 @@ button,a,.hotspot{touch-action:manipulation}
         <a href="./index.html">The Village</a>
         <a href="./Characters.html">The Resistance</a>
         <a href="./Map.html" class="current">The Map</a>
+        <a href="./PackageQuiz.html">The Quiz</a>
       </nav>
     </div>
   </header>
 
   <div class="page-head">
     <div class="wrap">
-      <p class="section-eyebrow">THREE PLACES THAT MATTER</p>
+      <p class="section-eyebrow">3 PLACES THAT MATTER</p>
       <h1>The Map</h1>
       <p>Click a building to see what's really going on inside !</p>
     </div>
@@ -333,11 +330,10 @@ button,a,.hotspot{touch-action:manipulation}
   const LOCATIONS = {
     hearth: {
       tag: 'TOY SHOP',
-      title: 'Hearth & Hollow',
+      title: 'ToyShop',
       photo: 'images/hearth-hollow.jpg',   // put your screenshot here
       desc: "The village toy shop, tucked beside the old cottage. Every shelf is crowded with handmade surprises: wooden soldiers, clockwork reindeer and a few toys that seem to watch the door. Greta Windervale runs it, and it is the closest thing the town has to a meeting hall.",
       photoIcon: 'hearth',
-      residents: [['Greta Windervale', './Characters.html#greta']]
     },
     coffee: {
       tag: 'COFFEE SHOP',
@@ -345,7 +341,6 @@ button,a,.hotspot{touch-action:manipulation}
       photo: 'images/murryahs-coffee.jpg',
       desc: "The village coffee shop: a warm stop for a drink and a conversation away from the winter cold. Opinions about the crown are traded here, quietly, between refills.",
       photoIcon: 'coffee',
-      residents: []
     },
     bakery: {
       tag: 'VILLAGE BAKERY',
@@ -353,7 +348,6 @@ button,a,.hotspot{touch-action:manipulation}
       photo: 'images/bakery.jpg',
       desc: "A cozy bakery where fresh bread and sweet treats bring a little warmth to the snowy village. The ovens are lit before dawn, long before any royal patrol is awake.",
       photoIcon: 'bakery',
-      residents: []
     }
   };
 
